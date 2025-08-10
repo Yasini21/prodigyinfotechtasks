@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <style>
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #111827;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to right, rgb(243, 147, 163), hsl(240, 100%, 81%));
+  }
+
+h1{
+    text-align: center;
+    color: rgb(54, 54, 158);
+  }
+
+  .container {
+    margin-top: 120px;
+    background-color: white;
+    /* border: 1px solid black; */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow:  0 4px 10px rgb(255, 188, 244);
+  }
+
+  #timer {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #121316;
+    padding: 5px 40px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    background-color: #f9fafb;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .buttons button {
+    background-color: rgb(88, 142, 184);
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .buttons button:hover {
+    background-color: #1a374d;
+  }
+
+  #laps {
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+    margin: 0 auto;
+  }
+
+  .lap {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    background-color: #e5e7eb;
+    font-family: monospace;
+  }
+
+  @media (max-width: 480px) {
+    #timer {
+      font-size: 2.2rem;
+      padding: 15px 20px;
+    }
+
+    .buttons {
+      flex-direction: column;
+    }
+
+    .buttons button {
+      width: 100%;
+    }
+  }
+</style>
+
+</head>
+<body>
+   
+    <div class="container">
+       <h1>Stopwatch</h1>
+    
+    <div>
+        <h1 id="timer">00.00.00.00</h1>
+        <div class="buttons">
+        <button onclick=startTimer()>Start</button>
+          <button onclick="stopTimer()">Stop</button>
+          <button onclick="resetTimer()">Reset</button>
+        <button onclick="lapTimer()">Lap</button>
+      
+     
+        </div>
+    </div>
+     <div id="laps"></div>
+    </div>
+   
+    <script>
+        let [ms,sec,min,hr]=[0,0,0,0];
+        let display=document.getElementById("timer");
+        let lapsTimer=document.getElementById("laps");
+        let timer=null;
+
+        function updateTimer(){
+            ms+=10;
+            if(ms===1000){
+                ms=0;
+                sec++;
+             }
+             if(sec===60){
+                sec=0;
+                min++;
+             }
+             if(min===60){
+                min=0;
+                hr++;
+             }
+    const h=hr<10?'0'+hr:hr;
+    const m=min<10?'0'+min:min;
+    const s=sec<10?'0'+sec:sec;
+    const millisecond=ms.toString().padStart(3,'0');
+    display.textContent=`${h}:${m}:${s}.${millisecond}`;
+
+        }
+        function startTimer(){
+            if(timer!=null)return;
+            timer=setInterval(updateTimer,10);
+        }
+        function stopTimer(){
+            clearInterval(timer);
+            timer=null;
+        }
+        function resetTimer(){
+            stopTimer();
+            [ms,sec,min,hr]=[0,0,0,0];
+            display.textContent="00:00:00:000";
+            lapsTimer.innerHTML = "";
+        }
+        function lapTimer() {
+      if (hr === 0 && min === 0 && sec === 0 && ms === 0) return;
+
+      const h = hr < 10 ? '0' + hr : hr;
+      const m = min < 10 ? '0' + min : min;
+      const s = sec < 10 ? '0' + sec : sec;
+      const milliseconds = ms.toString().padStart(3, '0');
+
+      const lap = document.createElement("div");
+      lap.className = "lap";
+      lap.textContent = `Lap: ${h}:${m}:${s}.${milliseconds}`;
+      lapsTimer.prepend(lap);
+    }
+    </script>
+
+</body>
+</html> 
