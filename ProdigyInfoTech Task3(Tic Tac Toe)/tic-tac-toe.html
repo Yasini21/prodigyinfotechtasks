@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+  body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #fff;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+  background-image: url(https://www.solidbackgrounds.com/images/7680x4320/7680x4320-pastel-blue-solid-color-background.jpg);
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 5px;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  font-size: 48px;
+  line-height: 80px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cell:hover {
+  background-color: #ddd;
+}
+
+#status {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #333;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #555;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Tic-Tac-Toe</h1>
+    <div id="board" class="board"></div>
+    <p id="status"></p>
+    <button onclick="resetGame()">Restart Game</button>
+    <script src="game.js"></script>
+</body>
+</html>
